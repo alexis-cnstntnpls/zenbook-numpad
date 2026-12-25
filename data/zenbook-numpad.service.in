@@ -1,0 +1,29 @@
+[Unit]
+Description=ZenBook NumberPad touchpad driver
+# Loads uinput where it is a module
+Wants=modprobe@uinput.service
+After=modprobe@uinput.service
+
+[Service]
+ExecStart=@BINDIR@/zenbook-numpad
+Restart=on-failure
+RestartSec=3
+# 2: no supported touchpad on this machine
+RestartPreventExitStatus=2
+
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+DevicePolicy=closed
+DeviceAllow=char-input rw
+DeviceAllow=char-hidraw rw
+DeviceAllow=/dev/uinput rw
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=none
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
