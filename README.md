@@ -277,3 +277,7 @@ make test    # gesture tests, no hardware or root needed
 - `src/numpad.c`: gestures and key layout, free of any I/O
 - `src/main.c`: touchpad, backlight, virtual devices and configuration
 - `tests/test_numpad.c`: plays touch sequences and checks what comes out
+
+## License
+
+[MIT](LICENSE)
